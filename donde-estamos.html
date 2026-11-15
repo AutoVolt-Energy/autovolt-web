@@ -195,6 +195,9 @@
           if (c.conector) partes = c.conector + ' · ' + partes;
           chips.push(partes + (c.conectores > 1 ? ' · ' + c.conectores + ' conectores' : ''));
         });
+        // Sitios de la red operados por un aliado con licencia AutoVolt (Licencia B):
+        // en la app se eligen en el selector de red con ese nombre.
+        if (u.operador) chips.push('Red aliada · ' + texto(u.operador));
 
         var h = '<span class="estado estado--' + texto(u.estado) + '">' + estado + '</span>';
         h += '<h2></h2><p class="sitio__ciudad"></p>';
