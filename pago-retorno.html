@@ -50,6 +50,12 @@
     .steps p { margin:0 0 8px; color:var(--ink-2); font-size:13.5px; line-height:1.5; }
     .steps p:last-child { margin-bottom:0; }
     .steps b { color:var(--ink); }
+    .fallback {
+      margin:14px 0 0; padding:12px 14px; border-radius:12px; text-align:left;
+      background:rgba(66,133,244,.10); border:1px solid rgba(66,133,244,.35);
+      color:var(--ink-2); font-size:13.5px; line-height:1.5;
+    }
+    .fallback b { color:var(--ink); }
     .ref {
       margin:18px 0 0; color:var(--ink-3); font-size:11.5px; line-height:1.5;
       word-break:break-all;
@@ -66,7 +72,7 @@
          136) que se recorta como un rectángulo sobre la tarjeta. -->
     <img class="logo" src="assets/logo.png" alt="AutoVolt Energy">
 
-    <h1>Ya puedes volver a la app AutoVolt&nbsp;Energy</h1>
+    <h1>Vuelve a la app para terminar tu recarga</h1>
 
     <!-- Deliberadamente NO se afirma que el pago fue aprobado: la pasarela solo nos
          devuelve el id de la transacción, no su estado. Prometer una aprobación aquí
@@ -76,11 +82,17 @@
       segundos. No tienes que enviarnos ningún comprobante.
     </p>
 
-    <a class="btn" id="openApp" href="#">Descargar la app AutoVolt</a>
+    <!-- Quien llega aquí pagó DESDE la app: ofrecerle descargarla era contradictorio.
+         El botón abre la app (ver el script). -->
+    <a class="btn" id="openApp" href="https://api.autovoltenergy.net/pago-retorno">Volver a la app AutoVolt</a>
+
+    <p class="fallback" id="fallback" hidden>
+      <b>No pudimos abrir la app automáticamente.</b> Ábrela desde tu pantalla de inicio;
+      tu saldo se actualiza solo.
+    </p>
 
     <div class="steps">
-      <p><b>¿Ya tienes la app?</b> Vuelve a ella desde tu pantalla de inicio; tu saldo ya está ahí.</p>
-      <p><b>¿No ves el saldo todavía?</b> Entra a <b>Billetera</b> y desliza hacia abajo para actualizar.</p>
+      <p><b>¿El botón no abre la app?</b> Ábrela desde tu pantalla de inicio; tu saldo se actualiza solo.</p>
       <p><b>¿Tu pago fue rechazado?</b> No se te cobró nada. Puedes intentar de nuevo desde la app.</p>
     </div>
 
@@ -103,22 +115,38 @@
         document.getElementById('ref').hidden = false;
       }
 
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(navigator.userAgent);
       var btn = document.getElementById('openApp');
+      var fallback = document.getElementById('fallback');
 
-      // El botón lleva a la TIENDA, no intenta abrir la app.
+      // El botón ABRE LA APP. Quien llega aquí pagó desde ella, así que tiene la app:
+      // si está viendo esta página es porque el salto automático no ocurrió. Eso pasa
+      // seguido: Chrome y Safari no abren un App Link en una redirección que nadie
+      // tocó (la de Wompi), pero sí cuando la persona toca un enlace.
       //
-      // Antes probaba un `intent://` al LAUNCHER, y no podía funcionar: Chrome se
-      // niega a lanzar una actividad que no declare `BROWSABLE`, y la de AutoVolt
-      // no lo hacía. Prometía algo que nunca cumplió.
-      //
-      // Desde los App Links, quien llega a esta página es justamente quien NO tiene
-      // la app instalada (o cuyo dominio aún no se verificó): a los demás el sistema
-      // les abre la app directo y nunca ven esto. Así que lo útil aquí es la tienda.
-      btn.href = isIOS
-        ? 'https://apps.apple.com/co/app/id6795232669'
-        : 'https://play.google.com/store/apps/details?id=co.autovolt.app';
+      // - iPhone: el enlace de retorno de `api.` es un Universal Link (otro dominio
+      //   que esta página de `www.`, condición para que iOS lo abra en la app).
+      // - Android: `intent://` con el paquete. La actividad declara BROWSABLE y un
+      //   filtro para esta ruta, así que Chrome la abre AUNQUE el App Link no haya
+      //   quedado verificado en ese teléfono.
+      var path = 'api.autovoltenergy.net/pago-retorno' + location.search;
+      btn.href = isAndroid
+        ? 'intent://' + path + '#Intent;scheme=https;package=co.autovolt.app;end'
+        : 'https://' + path;
+
+      // Si después de tocar el botón seguimos aquí (la app no se abrió, o el enlace
+      // volvió a caer en esta página), se le dice qué hacer en vez de repetir lo mismo.
+      var KEY = 'av_retorno_intento';
+      function showFallback() { fallback.hidden = false; }
+      try {
+        var t = Number(sessionStorage.getItem(KEY) || 0);
+        if (t && Date.now() - t < 2 * 60 * 1000) showFallback();
+      } catch (e) {}
+
+      btn.addEventListener('click', function () {
+        try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        setTimeout(function () { if (!document.hidden) showFallback(); }, 2500);
+      });
     })();
   </script>
 </body>
