@@ -1,10 +1,9 @@
 # AutoVolt Energy — Sitio web
 
-Sitio web oficial (landing público) de **AutoVolt Energy**. Presenta la propuesta
-para **conductores** (app), **conjuntos residenciales**, **hoteles y hospitales**,
-**centros comerciales y parqueaderos**, **micromovilidad** (patinetas, scooters y motos eléctricas),
-**empresas y operadores** que licencian el software (dos modelos: licencia base y white-label),
-y aloja las páginas legales.
+Sitio web oficial de **AutoVolt Energy**. Desde dic 2026 vende **solo el software**: la
+plataforma CPO que se licencia a operadores (licencia base y white-label). Conserva además las
+páginas que necesita la app de conductores (descarga, mapa de puntos, retorno de pago, borrado de
+cuenta) y las legales.
 
 Es un sitio **100% estático**: HTML + CSS, sin framework ni paso de build.
 Dentro del workspace vive en `Web/` y se despliega de forma independiente de la
@@ -28,19 +27,12 @@ Producción: **https://www.autovoltenergy.net** (GitHub Pages)
 
 | Archivo | Propósito |
 |---|---|
-| `index.html` | Landing principal, reestructurada **audiencia-primero** (jul 2026): hero enfocado al **modelo anfitrión** ("carga en tu propiedad, sin invertir") con un solo CTA (prefactibilidad) → **selector de 4 segmentos** (conjuntos, centros comerciales y parqueaderos, hoteles y hospitales, micromovilidad) → franja de **confianza** (S.A.S/RETIE/DIAN/OCPP) → **operadores** (software) y **conductores** (app) como **bandas secundarias** → contacto. La sección "cómo funciona" en 3 pasos se retiró en ago 2026. Antes agrupaba 3 intenciones con el mismo peso (se sentía confuso). El software white-label se anuncia aquí como "en desarrollo". Domicilio del schema `Organization`: Ibagué/Tolima **Ago 2026:** el `<title>` vendía *software para electrolineras* mientras el H1 promete *carga sin invertir* — dos promesas en la misma pantalla, y además canibalizaba la keyword de `software-para-electrolineras.html`. Ahora title/description/OG hablan del **modelo anfitrión**; la keyword de software vive solo en su página. La franja de sellos (S.A.S/OCPP/DIAN/RETIE) aparecía **dos veces** (hero y sección "Hecho para cumplir", con una sola sección de por medio): se quedó únicamente en la sección de confianza, porque el hero debe ser promesa + acción, no credenciales. Se quitó el botón secundario "Ver soluciones", que solo hacía scroll a la sección de abajo y le restaba peso al CTA. |
-| `donde-estamos.html` | **Mapa público de la red** (ago 2026): Leaflet + tiles de OpenStreetMap sobre `ubicaciones.json`. Muestra ubicación, tipo de sitio, acceso, potencia y conectores — **nunca estado en vivo, sesiones ni conductores**. La lista de tarjetas se renderiza siempre (es el contenido indexable); el mapa es un extra que degrada sin romper. Con la red vacía muestra un CTA a prefactibilidad en vez de un mapa desierto Era la única página del sitio **sin `<h1>`** (arrancaba en `<h2>`); corregido en ago 2026 — `.section__head h1` comparte estilo con `h2`, así que se ve igual. |
-| `cargadores-conjuntos-residenciales.html` | Modelo anfitrión sujeto a prefactibilidad: la copropiedad puede elegir participación de ingresos o tarifa preferencial. 100% residencial, carga lenta AC de 7 kW. Ofrece micromovilidad como opción complementaria (sección "Dos formas de cargar" + enlace cruzado) |
-| `cargadores-centros-comerciales.html` | Modelo anfitrión para **centros comerciales y parqueaderos** (públicos/privados y cadenas) y zonas de alta afluencia: espacio + conexión; comisión por contrato. Carga rápida DC desde 20 kW para carros **y** estación AC para micromovilidad en el mismo sitio. Cross-link con micromovilidad |
-| `cargadores-hoteles-hospitales.html` | Modelo anfitrión para hoteles y hospitales: AC 7 kW (huéspedes) o DC desde 20 kW (visitantes/personal), según evaluación del sitio |
-| `cargadores-micromovilidad.html` | Carga AC para patinetas, scooters y motos eléctricas. Estaciones multi-toma (2–20 tomas) sobre OCPP; **modelo anfitrión** (comisión por contrato) o **suministro del equipo** al operador. Cobro por la app por tiempo/sesión/energía. Segmentos: flotas de domicilios, universidades, conjuntos y comercios |
+| `index.html` | **Landing del software** (rediseño dic 2026, foco 100% software): hero "Conecta tus cargadores y empieza a cobrar" con mockup del panel → **prueba de operación** (en operación, app en ambas tiendas, facturación DIAN, operadores licenciatarios + franja de sellos) → **6 características** (`#plataforma`) → **cómo empiezas** en 4 pasos → **las dos licencias** resumidas (enlazan a la página de licencias) → **para quién** (instaladores, parqueaderos/comercios, operadores, conjuntos/flotas) → contacto para **demo**. Conductores solo en una línea al final y en el footer. Schema `Organization` + `SoftwareApplication` |
+| `donde-estamos.html` | **Mapa público** de los puntos que funcionan sobre la plataforma (propios y de operadores licenciatarios, "Red aliada"): Leaflet + tiles de OpenStreetMap sobre `ubicaciones.json`. Muestra ubicación, tipo de sitio, acceso, potencia y conectores — **nunca estado en vivo, sesiones ni conductores**. La lista de tarjetas se renderiza siempre (es el contenido indexable); el mapa es un extra que degrada sin romper. Con la red vacía muestra un CTA a las licencias. Si se toca el render, el título de cada punto va en `<h2>` |
+| `cargadores-*.html` (4), `como-poner-cargadores-en-mi-conjunto.html`, `prefactibilidad.html` | **Redirecciones** `noindex, follow` a `index.html` (prefactibilidad → `#contacto`). Eran las páginas del modelo anfitrión (AutoVolt invierte, instala y opera estaciones), retirado del sitio en dic 2026: montar estaciones resultó inviable por logística, costos y operación. Se dejan como redirección porque GitHub Pages no permite 301 y las URLs estaban indexadas |
 | `soluciones-para-empresas.html` | **Redirección** (ago 2026) a `software-para-electrolineras.html`. Era una segunda página para la misma audiencia (empresas/operadores) con los mismos dos modelos de licencia, la misma FAQ y el mismo CTA — y se enlazaban entre sí. Se fusionó en la página de software, que ya cubría todo su contenido. Se conserva el archivo como redirección `noindex, follow` + `canonical` porque GitHub Pages no permite 301 y la URL ya estaba indexada. **No volver a crear una página de audiencia aparte para operadores.** Hasta ago 2026 vendía importación e instalación de hardware; esa línea se retiró del sitio |
 | `software-para-electrolineras.html` | Página comercial: licenciamiento del software CPO en dos modelos (keyword principal "software para electrolineras"). Cada tarjeta lleva un badge de estado arriba: **licencia base → Disponible** (plan piloto; la plataforma ya está construida y probada) y **white-label → Próximamente**. En ambos el operador opera y recibe el dinero directo; AutoVolt no custodia **Ago 2026 — sección `#plataforma` "Qué trae la plataforma":** **9 tarjetas** de características reales del software (cuadrícula de 3×3 exacta), cada una con badge de estado (`.badge-estado--ok` / `.badge-estado--pedido`). Se retiraron *Reconciliación automática* y *Autodetección de pistolas*: eran las dos más internas y no le dicen nada a quien está decidiendo si compra. **Al añadir o quitar tarjetas, mantener el total en múltiplo de 3** o la última fila queda coja. Reglas de contenido acordadas: **no se nombra la pasarela** (se dice "integramos la que tú uses", respaldado por el adaptador genérico de `ocpp-backend/src/services/payment/`), **no se menciona micromovilidad** en esta página, y **reserva de cargador va incluida** (verificado en código: `ChargerReservation`, `services/reservations/`, endpoints en `charger.routes.ts` — el PLAN la describe como "diseñada", pero está construida). **Ninguna tarjeta lleva estado pendiente:** la de `Tu marca y tu app` se retiró de esta sección porque el white-label ya se ofrece abajo, en *Elige el modelo* — no se duplica una oferta en la misma página. Por eso el subtítulo tampoco promete marcas de "todavía no". La nota al pie aclara que la pasarela concreta se define en la cotización Se **retiró la sección "Operar un CPO no es solo instalar cargadores"** (6 tarjetas de problemas): con `#plataforma` en su lugar la página pasa del hero directo a lo que el software hace, en vez de dedicar una pantalla a explicar el problema. También quitaba presión sobre una promesa aún no cerrada (facturación DIAN) También se retiró **"De cero a operando en 3 pasos"** (sección `#como`): el botón del hero que apuntaba ahí ahora lleva a `#plataforma` con el texto "Ver qué incluye". La promesa de acompañamiento en el onboarding sobrevive en la tarjeta *Empieza con la Licencia base*. Al quitar ambas secciones quedaban **tres `section--alt` seguidas**, así que "Elige el modelo" volvió a `section` para restaurar la alternancia de fondos **Los dos rieles de recarga NO van como tarjetas separadas:** "Tu pasarela, tu cuenta" y "Recarga por transferencia" se leían como lo mismo (al operador no le cambia nada cuál riel usó el conductor) y ninguna vendía el punto real. Fundidas en **"Tu plata no pasa por nosotros"**, que es el argumento diferenciador: el recaudo entra directo a su cuenta, sin liquidaciones ni custodia de por medio. El hueco lo ocupa **"Soporte que no te consume el día"** (asistente guiado + escalación con contexto + analítica), que responde al miedo de que operar signifique vivir contestando llamadas La tarifa de ocupación se titula **"Penalización por ocupación del cargador"** (decisión del fundador: nombre directo y reconocible en el sector, sobre alternativas de beneficio como "La pistola se libera sola"). Ya no se llama "Cobro por ocupación con gracia": "gracia" es jerga interna. **El cuerpo sí vende la rotación** —que el punto se libere y entre el siguiente cliente—, porque ahí está el valor real; el recargo es la palanca. Regla general para estas tarjetas: **el cuerpo nombra la situación que el operador ya sufre antes que la función del software** El white-label se marca **`Bajo pedido`**, no *Próximamente* (decisión del fundador): no está en estantería pero se construye cuando un cliente lo contrata — vende mejor y sigue siendo cierto. La clase es `.badge-estado--pedido` |
-| `como-poner-cargadores-en-mi-conjunto.html` | Guía SEO (top-of-funnel) que enlaza a la página comercial de conjuntos |
-| `propuesta-parqueaderos.html` | **Deck comercial** (propuesta por link) para parqueaderos públicos: modelos A + B + comparación. `noindex`, sin enlazar en nav/sitemap. Ver *Propuestas comerciales por segmento* |
-| `propuesta-conjuntos.html` | Deck comercial para conjuntos: solo Modelo A + micromovilidad. `noindex`, unlisted |
-| `propuesta-hoteles.html` | Deck comercial para hoteles: solo Modelo A, sin micromovilidad. `noindex`, unlisted |
-| `propuesta-centros-comerciales.html` | Deck comercial para centros comerciales: Modelo A + micromovilidad, con Modelo B anexado como opción. `noindex`, unlisted |
+| `propuesta-*.html` (4) | **Redirecciones** a `index.html`. Eran los decks comerciales del modelo anfitrión (parqueaderos, conjuntos, hoteles, centros comerciales), enviados por link; se conservan como redirección para que los links ya compartidos no den 404. El contenido original sigue en el historial de git |
 | `terminos.html` | Términos y Condiciones |
 | `privacidad.html` | Política de Privacidad y Tratamiento de Datos |
 | `pago-retorno.html` | **Pantalla de retorno de la pasarela de pago.** Destino de `WOMPI_REDIRECT_URL`: sin ella, Wompi deja al conductor en su propia pantalla de resultado, que habla de una transacción y no de AutoVolt. A propósito **no afirma que el pago fue aprobado** — la redirección solo trae el id, no el estado; prometer una aprobación le mentiría a quien le rebotó la tarjeta. **Botón principal «Volver a la app AutoVolt» (16 nov 2026):** quien llega aquí pagó desde la app, así que ofrecerle «Descargar la app» era contradictorio. El App Link de retorno (`api.autovoltenergy.net/pago-retorno`) muchas veces no abre la app con la redirección automática de Wompi (Chrome y Safari no lo hacen sin un toque), pero sí cuando la persona toca un enlace: en **Android** el botón usa `intent://…#Intent;scheme=https;package=co.autovolt.app;end` (abre la app aunque el App Link no haya quedado verificado en ese teléfono); en **iPhone**, el Universal Link de `api.` (otro dominio que esta página, condición para que iOS lo abra en la app). Si tras tocarlo sigue en la página (2,5 s visible, o vuelve a cargar dentro de 2 min, marca en `sessionStorage`), aparece «No pudimos abrir la app automáticamente. Ábrela desde tu pantalla de inicio». Mismo diseño y colores de antes. `noindex`, autónoma (estilos propios, sin `styles.css` ni nav) |
@@ -54,29 +46,18 @@ Producción: **https://www.autovoltenergy.net** (GitHub Pages)
 
 ## Navegación
 
-El menú es **idéntico en todas las páginas** con `styles.css` (se genera desde un solo bloque; si
-cambia, cambia en todas). Reestructurado en ago 2026 porque mezclaba los dos negocios y repetía
-destinos: el desplegable "Soluciones" juntaba los 4 segmentos de sitio con las 2 páginas de software,
-y además existían "Operadores" (ancla) y "Empresas y operadores" (página) apuntando a lo mismo.
+El menú es **idéntico en todas las páginas** con `styles.css` (si cambia, cambia en todas).
+Reestructurado en dic 2026 al dejar solo el software:
 
 ```
-Cargadores ▾ | Software CPO | Dónde estamos | App | Contacto | [Evaluación gratis]
-   └ Conjuntos residenciales / Centros comerciales y parqueaderos / Hoteles y hospitales / Micromovilidad
+Plataforma | Licencias | Red en operación | App | Contacto | [Pide una demo]
 ```
 
-- **Dos caminos, no seis:** `Cargadores` = modelo anfitrión (nosotros ponemos y operamos);
-  `Software CPO` = licenciamiento (el cliente opera). Nada más entra al menú.
-- **Un solo CTA en todo el sitio:** "Evaluación gratis" → `prefactibilidad.html`. Antes cambiaba de
-  nombre por página ("Solicitar evaluación" / "Avísame" / "Solicitar cotización"), lo que hacía parecer
-  que eran acciones distintas. El CTA del hero de la home usa el mismo nombre. Los CTA **contextuales**
-  (p. ej. "Quiero cotizar" en `#cotizar` de software) viven dentro del contenido, no en el menú.
-  Solo existen dos redacciones, a propósito: `Evaluación gratis` (botón compacto del menú) y
-  `Solicita tu evaluación gratis` (botón grande dentro del contenido). Misma acción, misma palabra clave.
-- **Etiquetas cortas a propósito:** con textos largos ("Cargadores en tu sitio", "App para conductores")
-  el nav se parte en dos líneas y el CTA se solapa con "Contacto" a 1440 px — `--maxw` es 1140 px.
-  `.nav__links > a, .nav__dropbtn, .nav__cta` llevan `white-space: nowrap`.
-- **Página activa:** `is-active` en el enlace y también en `.nav__dropbtn` cuando el activo está
-  dentro del desplegable. La guía SEO de conjuntos marca activo "Conjuntos residenciales".
+- **Un solo CTA:** "Pide una demo" → `index.html#contacto` (WhatsApp/correo de ventas).
+- `Plataforma` = ancla `#plataforma` de la home; `Licencias` = `software-para-electrolineras.html`.
+- **Etiquetas cortas a propósito:** con textos largos el nav se parte en dos líneas y el CTA se solapa
+  con "Contacto" a 1440 px — `--maxw` es 1140 px. `.nav__links > a, .nav__cta` llevan `white-space: nowrap`.
+- **Página activa:** `is-active` en el enlace correspondiente.
 - `descarga-app.html` y `pago-retorno.html` son landings autónomas (estilos propios, sin este nav).
 
 ## Encabezados y clases compartidas
@@ -87,9 +68,6 @@ nivel** (nunca H1→H3). Vale la pena re-correr la comprobación al añadir pág
 - `donde-estamos.html` saltaba de H1 a H3: el mensaje de red vacía y **el título de cada punto de
   carga, que lo genera el JS**, eran `<h3>` sin ningún H2 de por medio. Ambos pasaron a `<h2>`
   (con su CSS inline y el `querySelector` del JS ajustados). Si se toca ese render, mantener `h2`.
-- Los 4 decks `propuesta-*.html` traían **dos `<h1>`**: la portada y la slide de contacto. La de
-  contacto es `<h2 class="slide-title">`, y esa clase le devuelve el tamaño del h1 — **el diseño no
-  cambió**, solo la semántica. Son `noindex`, así que era deuda de accesibilidad, no de SEO.
 - `google6258b155e64498e9.html` no lleva `<h1>` **a propósito**: es el archivo de verificación de
   Search Console, una sola línea de texto.
 
@@ -105,11 +83,10 @@ nivel** (nunca H1→H3). Vale la pena re-correr la comprobación al añadir pág
 Dominio canónico: **`https://www.autovoltenergy.net`** (todas las `<link rel="canonical">`,
 `og:url` y el `sitemap.xml` apuntan ahí).
 
-- **Estrategia:** una página por intención de búsqueda (conjuntos residenciales, centros comerciales y parqueaderos, hoteles y hospitales, micromovilidad, software para operadores). **Una intención, una página:** cuando dos páginas compiten por la misma audiencia se fusionan y la perdedora queda como redirección (ver `soluciones-para-empresas.html`).
-- **Datos estructurados (JSON-LD):** `Organization` + `WebSite` + `OfferCatalog` (home);
-  `sameAs` queda pendiente hasta crear redes oficiales; `Service`,
-  `BreadcrumbList` y `FAQPage` en las páginas comerciales; `BreadcrumbList` en
-  `prefactibilidad.html`; `Article` + `BreadcrumbList` + `FAQPage` en la guía.
+- **Estrategia:** el sitio apunta a una sola intención, *software para electrolineras*: la home la ataca de forma amplia y `software-para-electrolineras.html` con licencias y FAQ. **Una intención, una página:** cuando dos páginas compiten por la misma audiencia se fusionan y la perdedora queda como redirección (ver `soluciones-para-empresas.html`).
+- **Datos estructurados (JSON-LD):** `Organization` (con `OfferCatalog` de las dos licencias) +
+  `SoftwareApplication` en la home; `Service` + `BreadcrumbList` + `FAQPage` en la de licencias.
+  `sameAs` queda pendiente hasta crear redes oficiales.
 - **Conversión:** botón flotante de WhatsApp (`+57 314 490 7237`) en todas las páginas + CTA por WhatsApp/correo.
 - **Contacto:** correos formales `contacto@` (atención general), `ventas@` (páginas comerciales),
   `privacidad@` y `legal@` (páginas legales). Además existen `facturacion@` (facturación DIAN) y
@@ -118,39 +95,15 @@ Dominio canónico: **`https://www.autovoltenergy.net`** (todas las `<link rel="c
 
 ## Contenido comercial (promesas defendibles)
 
-Las páginas comerciales se redactaron para que **ninguna promesa quede sin respaldo**. El
-principio editorial es que cada afirmación de modelo, ingreso o instalación sea **defendible**
-ante un comité de copropiedad, un centro comercial o una empresa.
+**Foco (dic 2026): solo software.** El fundador retiró del sitio el modelo anfitrión (AutoVolt invierte,
+instala y opera estaciones en conjuntos, centros comerciales, hoteles y micromovilidad): por logística,
+costos y operación no es viable ofrecerlo. Lo que se vende es lo que ya está construido y funcionando,
+la plataforma. **No volver a publicar páginas de instalación, hardware ni modelo anfitrión.** Los
+cargadores que AutoVolt ya opera siguen en el mapa como prueba de que la plataforma funciona.
 
-- **Todo va condicionado a prefactibilidad** técnica, eléctrica, económica y contractual.
-  No se promete instalación ni rentabilidad sin evaluar capacidad, flujo, costos e inversión.
-- **Sin cifras de comisión fijas en el sitio:** el porcentaje y la liquidación se definen
-  **por contrato** según flujo, costos de energía, inversión y condiciones del sitio
-  (se eliminó el rango `7,5%–20%` que antes aparecía publicado).
-- **Conjuntos residenciales:** el modelo anfitrión busca cero inversión inicial *en proyectos
-  aprobados*; la copropiedad puede elegir participación de ingresos **o** tarifa preferencial
-  para residentes, sujeto a costos de energía y contrato. Foco 100% residencial, carga lenta AC de 7 kW.
-- **Hoteles y hospitales:** modelo anfitrión para sitios de alta rotación; AC de 7 kW (huéspedes)
-  o DC desde 20 kW (visitantes/personal), según evaluación del sitio (flujo, plazas, capacidad eléctrica).
-- **Micromovilidad:** carga AC para patinetas, scooters y motos eléctricas con estaciones multi-toma
-  (2–20 tomas) sobre OCPP; **modelo anfitrión** (comisión por contrato) **o suministro del equipo** al
-  operador. La copia vende el **beneficio del socio** (fácil y económico de sumar, atrae usuarios, genera
-  ingreso), **no** la ventaja de costo interna de AutoVolt. Cobro por la app por tiempo, sesión o energía.
-  Es cross-sell natural de conjuntos, hoteles y centros comerciales. Candidatos de hardware evaluados
-  (sin contratar): NASN (10–20 tomas) y Zhongchongfu (2 canales 3,5 kW), pendientes del filtro de
-  certificación (ISO 9001 con alcance + informes de ensayo ≤9 meses).
-- **Centros comerciales y parqueaderos:** una sola página (`cargadores-centros-comerciales.html`, menú
-  "Centros comerciales y parqueaderos") cubre centros comerciales, **parqueaderos** públicos/privados y
-  cadenas, y zonas de alta afluencia. Modelo a comisión por contrato, con carga rápida (DC desde 20 kW)
-  para carros donde la capacidad y el flujo lo justifiquen, **y estación AC para micromovilidad** (motos
-  de domicilio, scooters, patinetas) en el mismo sitio. Se decidió **fusionar parqueaderos aquí** (en vez
-  de página propia) por el alto solapamiento de modelo/pitch/keywords; la página de parqueaderos aparte
-  nunca se desplegó. Cross-link con micromovilidad.
-- **Empresas/operadores:** entrada por audiencia al licenciamiento de la plataforma, sujeta a alcance
-  y compatibilidad (p. ej. OCPP 1.6-J). El detalle del producto vive en la página de software.
-  **La importación e instalación de hardware ya no se publicita en el sitio** (ago 2026): se retiró
-  de esta página, del inicio, de la de software, de `llms.txt` y de los 4 decks. Se conservan el
-  modelo anfitrión (AutoVolt instala y opera) y la opción de que el aliado compre el equipo.
+Cada afirmación debe ser **defendible**: solo se anuncia como disponible lo que está en producción.
+
+- **Sin cifras publicadas:** comisión y setup se definen en la cotización.
 - **Software (operadores):** se ofrece en **dos modelos de licenciamiento**: **licencia base** (el
   operador opera con la app y la marca de AutoVolt o una genérica; se cobra por **comisión** sobre la
   operación) y **licencia white-label** (opera con su propia marca, app, tarifas, conductores y pasarela;
@@ -158,35 +111,13 @@ ante un comité de copropiedad, un centro comercial o una empresa.
   AutoVolt **no custodia**. Los modelos "operado por AutoVolt" y "agregador" quedaron **descartados**
   (custodia de dinero). **Sin cifras publicadas** (se definen en la cotización). Detalle en
   `../Operativo/docs/fase2-multioperador/fase2-modelos-licenciamiento.md`.
-  - **Estado (3 jul 2026):** la **licencia base** (Modelo B) ya está **construida y probada** en el
-    repo operativo, así que la web la anuncia como **Disponible en plan piloto** (con acompañamiento;
-    no self-service — aún sin pasarela automática integrada y con el hardware DC pendiente de validar).
-    El **white-label** (Modelo C) sigue como **Próximamente**. Encuadre honesto: verbos de *cotizar*,
-    no "demo"; el estado se lee de un vistazo en el badge de cada tarjeta.
+  - **Estado (dic 2026):** la **licencia base** (Modelo B) está **Disponible** y ya tiene un operador
+    licenciatario en producción, por eso el CTA es *pedir una demo*. El **white-label** (Modelo C) va
+    como **Bajo pedido**. El Modelo A (AutoVolt opera, con custodia) **no se publica** mientras siga
+    pendiente su validación legal.
 
-Al editar estas páginas, mantener este criterio: preferir verbos como *evaluamos, cotizamos,
-proponemos* y condicionantes (*sujeto a, según contrato, cuando el flujo lo justifique*)
-en lugar de promesas absolutas o cifras cerradas.
-
-## Propuestas comerciales por segmento (decks)
-
-Además de las páginas de marketing, hay **decks comerciales interactivos** (una sola página HTML
-self-contained, navegación por slides con flechas/swipe, marca oscura azul+verde) que se **envían
-por link** a un cliente concreto. Son `noindex, nofollow`, **no** están enlazados en el menú ni en
-`sitemap.xml`, y viven en el mismo repo para servirse por GitHub Pages (`propuesta-*.html`):
-
-| Deck | Enfoque |
-|---|---|
-| `propuesta-parqueaderos.html` | Modelos **A + B** + tabla comparativa |
-| `propuesta-conjuntos.html` | Solo **A** + micromovilidad |
-| `propuesta-hoteles.html` | Solo **A**, sin micromovilidad |
-| `propuesta-centros-comerciales.html` | **A + micromovilidad**, con **B anexado como opción** |
-
-Reglas de contenido (alineadas con "promesas defendibles"): sin cifras de comisión fijas; carga
-**lenta <7 kW / rápida 11 kW+**; **Modelo A** = cero inversión + participación (o tarifa/amenidad);
-**Modelo B** = el cliente compra el equipo, AutoVolt instala **y opera**, el cliente maneja el dinero y
-recibe **+90%**, AutoVolt cobra comisión por operar. Las pantallas de la app en los decks son
-**mockups ilustrativos** (pendiente: capturas reales). Fuentes editables fuera del repo (scratchpad).
+Al editar estas páginas, preferir verbos como *evaluamos, cotizamos, integramos* y condicionantes
+(*sujeto a compatibilidad, según la cotización*) en lugar de promesas absolutas o cifras cerradas.
 
 ## Mapa de ubicaciones (`donde-estamos.html`)
 
@@ -301,9 +232,9 @@ Cada push a `main` republica el sitio automáticamente. No depende de `Operativo
 
 ### SEO técnico
 
-Completo: meta/canónicos únicos por página, **datos estructurados JSON-LD** en todas (home con
-`Organization`+`WebSite`+`OfferCatalog`; segmentos con `Service`/`BreadcrumbList`/`FAQPage`; guía con
-`Article`/`FAQPage`), `sitemap.xml` publicado con 12 páginas y `robots.txt` apuntando a él, y **Search
+Completo: meta/canónicos únicos por página, **datos estructurados JSON-LD** (home con
+`Organization`+`SoftwareApplication`; licencias con `Service`/`BreadcrumbList`/`FAQPage`),
+`sitemap.xml` publicado con 7 páginas y `robots.txt` apuntando a él, y **Search
 Console verificado** por archivo HTML (`google6258b155e64498e9.html`). Sin scripts de
 tracking/cookies por ahora. **Pendiente:** Perfil de Empresa de Google (negocio virtual/área de
 servicio, sin dirección visible) y `sameAs` cuando existan redes oficiales.
@@ -319,14 +250,13 @@ servicio, sin dirección visible) y `sameAs` cuando existan redes oficiales.
    aparecer en días (Maps + paquete local). Crear como negocio virtual/área de servicio,
    sin dirección visible, con sitio web y WhatsApp `+57 314 490 7237`.
 2. **Indexación en Search Console.** Reenviar `sitemap.xml` y usar *Inspección de URL →
-   Solicitar indexación* en las 12 páginas; verificar que queden **indexadas** (no solo
+   Solicitar indexación* en las páginas del sitemap; verificar que queden **indexadas** (no solo
    enviadas) en la pestaña *Páginas*.
 3. **Redes sociales oficiales + schema.** Crear Instagram, Facebook y LinkedIn de la empresa.
    Cuando existan las URLs, agregarlas al `sameAs` del schema `Organization` del home.
-4. **Contenido long-tail.** Replicar el modelo de `como-poner-cargadores-en-mi-conjunto.html`
-   con guías que respondan preguntas reales y poco competidas, p. ej.: cuánto cuesta instalar
-   un cargador en un conjunto, permisos en propiedad horizontal, requisitos RETIE de cargadores,
-   AC vs DC cuál elegir. Cada guía enlaza a su página comercial.
+4. **Contenido long-tail.** Guías para operadores que respondan preguntas reales y poco competidas,
+   p. ej.: qué es OCPP y por qué importa, cómo cobrar un cargador sin POS, reporte SIEM-UPME paso a
+   paso, cómo facturar la carga ante la DIAN. Cada guía enlaza a la página de licencias.
 5. **Backlinks / autoridad.** Conseguir menciones y enlaces desde directorios de movilidad
    eléctrica de Colombia, cámaras de comercio, asociaciones (p. ej. ANDEMOS), prensa local y aliados.
 6. **(Opcional, pago) Google Ads.** Para aparecer de inmediato por keywords objetivo mientras
@@ -338,7 +268,7 @@ servicio, sin dirección visible) y `sameAs` cuando existan redes oficiales.
 ## Pendientes
 
 - **Cumplimiento:** revisar y cerrar `../PLAN-DE-AVANCE.md` antes de publicar la app,
-  cobrar sesiones o instalar estaciones de acceso público.
+  cobrar sesiones o abrir puntos de acceso público.
 - **Placeholders legales:** ✅ **reemplazados con datos reales del RUT y publicados (22 jul 2026)** en
   `terminos.html` y `privacidad.html` — NIT `902.087.036-0`, domicilio Ibagué (Tolima),
   fecha de vigencia 22 jul 2026 (commit `f3a3e8c`, push a `main` → en vivo en GitHub Pages).

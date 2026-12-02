@@ -5,7 +5,7 @@ User-agent: *
 Allow: /
 
 # ── Asistentes y buscadores de IA (explícitamente permitidos) ──
-# Queremos aparecer como fuente cuando alguien pregunta por carga eléctrica en Colombia.
+# Queremos aparecer como fuente cuando alguien pregunta por software para electrolineras en Colombia.
 User-agent: GPTBot
 Allow: /
 

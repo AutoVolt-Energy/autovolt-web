@@ -1,24 +1,16 @@
 # AutoVolt Energy
 
-> Operador de carga (CPO) y proveedor de software para electrolineras en Colombia. AutoVolt Energy instala y opera cargadores para vehículos eléctricos y micromovilidad bajo modelo anfitrión (sin inversión inicial para el sitio), y licencia su plataforma CPO sobre OCPP 1.6-J. Lema: "Potencia para cada kilómetro."
+> Empresa colombiana de software para electrolineras. AutoVolt Energy licencia una plataforma CPO sobre OCPP 1.6-J para operar cargadores de vehículos eléctricos: control remoto de cargadores, cobro por kWh con billetera, tarifas por sitio y franja horaria, cobro por ocupación, reservas, panel de operador, app para conductores (Android e iOS) y facturación electrónica DIAN. Lema: "Potencia para cada kilómetro."
 
-AutoVolt Energy S.A.S es una empresa colombiana con sede en Ibagué, Tolima, y cobertura en Colombia. Contacto: WhatsApp +57 314 490 7237 · ventas@autovoltenergy.net. Cumplimiento: RETIE/SIC, facturación DIAN, pagos locales. Todos los proyectos van sujetos a prefactibilidad técnica, eléctrica y contractual; la comisión se define por contrato (sin cifras cerradas publicadas).
-
-## Líneas de negocio — cargadores bajo modelo anfitrión o equipo propio
-- [Conjuntos residenciales](https://www.autovoltenergy.net/cargadores-conjuntos-residenciales.html): carga lenta AC de 7 kW en parqueaderos comunales, sin inversión inicial para la copropiedad; participación de ingresos o tarifa preferencial para residentes.
-- [Centros comerciales y parqueaderos](https://www.autovoltenergy.net/cargadores-centros-comerciales.html): monetiza cupos con carga rápida DC (desde 20 kW) para carros y estaciones AC para micromovilidad, en centros comerciales, parqueaderos públicos/privados y cadenas.
-- [Hoteles y hospitales](https://www.autovoltenergy.net/cargadores-hoteles-hospitales.html): carga AC de 7 kW para huéspedes y carga rápida DC para visitantes y personal.
-- [Micromovilidad](https://www.autovoltenergy.net/cargadores-micromovilidad.html): estaciones de carga AC multi-toma para patinetas, scooters y motos eléctricas (flotas de domicilio, universidades, conjuntos, comercios).
+AutoVolt Energy S.A.S tiene sede en Ibagué, Tolima, y atiende operadores en toda Colombia. Contacto: WhatsApp +57 314 490 7237 · ventas@autovoltenergy.net. La plataforma está en operación con cargadores reales y operadores licenciatarios. El operador opera su red y recibe el dinero de las cargas directo en su cuenta; AutoVolt no custodia el recaudo. Precios a la medida (sin cifras publicadas).
 
 ## Software para operadores
-- [Software para electrolineras](https://www.autovoltenergy.net/software-para-electrolineras.html): licenciamiento de la plataforma CPO sobre OCPP 1.6-J. Licencia base disponible (plan piloto); white-label (marca propia) próximamente. El operador opera y recibe el dinero directo; AutoVolt no custodia.
+- [Plataforma AutoVolt](https://www.autovoltenergy.net/): qué hace la plataforma, cómo se empieza y para quién es (instaladores, parqueaderos y comercios, operadores de carga, conjuntos y flotas).
+- [Licencias y preguntas frecuentes](https://www.autovoltenergy.net/software-para-electrolineras.html): licencia base (comisión sobre la operación, con la app de AutoVolt) y white-label (marca y app propias, setup más recurrente, sin comisión). Incluye reporte OCPI 2.2.1 al SIEM-UPME y pago desacoplado del cargador (sin POS integrado).
 
 ## Para conductores
-- [Dónde estamos](https://www.autovoltenergy.net/donde-estamos.html): mapa de los puntos de carga que AutoVolt opera en Colombia, con tipo de sitio, potencia y conectores. El estado en vivo de cada cargador se consulta en la app, no en el sitio web.
-- App para encontrar cargadores, iniciar carga con un escaneo y pagar desde la billetera.
-
-## Acción
-- [Solicita una evaluación de prefactibilidad gratuita](https://www.autovoltenergy.net/prefactibilidad.html)
+- [Dónde cargar](https://www.autovoltenergy.net/donde-estamos.html): mapa de los puntos que funcionan sobre la plataforma AutoVolt. El estado en vivo se consulta en la app.
+- [Descarga la app](https://www.autovoltenergy.net/descarga-app.html): Google Play y App Store.
 
 ## Legal
 - [Términos y Condiciones](https://www.autovoltenergy.net/terminos.html)
